@@ -1042,21 +1042,17 @@ init_state()
 st.markdown(
     """
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
-
 :root, .stApp, [data-testid="stAppViewContainer"] {
-    background: radial-gradient(circle at top right, #E0ECFF 0%, #F4F7FC 44%, #EEF2F9 100%) !important;
+    background-color: #F4F7FC !important;
     color: #0F172A !important;
     color-scheme: light !important;
-    font-family: "Plus Jakarta Sans", "Inter", "Segoe UI", system-ui, sans-serif !important;
+    font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif !important;
 }
-
 [data-testid="stToolbar"], [data-testid="stDecoration"], .stDeployButton, #MainMenu {
     display: none !important;
     visibility: hidden !important;
     height: 0 !important;
 }
-
 header[data-testid="stHeader"] {
     background: transparent !important;
     box-shadow: none !important;
@@ -1064,49 +1060,21 @@ header[data-testid="stHeader"] {
     pointer-events: none !important;
     z-index: 999990 !important;
 }
-
 [data-testid="stSidebarCollapseButton"],
 [data-testid="stSidebarCollapsedControl"],
 [data-testid="collapsedControl"],
 button[kind="headerNoPadding"] {
-    display: flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-    visibility: visible !important;
-    opacity: 1 !important;
-    pointer-events: auto !important;
-    position: fixed !important;
-    top: 12px !important;
-    left: 12px !important;
-    z-index: 1000005 !important;
-    background: #0F172A !important;
-    color: #FFFFFF !important;
-    border: 1px solid #334155 !important;
-    border-radius: 10px !important;
-    width: 38px !important;
-    height: 38px !important;
-    box-shadow: 0 6px 16px rgba(15, 23, 42, 0.22) !important;
-}
-[data-testid="stSidebarCollapseButton"] svg,
-[data-testid="stSidebarCollapsedControl"] svg,
-[data-testid="collapsedControl"] svg {
-    color: #FFFFFF !important;
-    fill: #FFFFFF !important;
-    stroke: #FFFFFF !important;
-}
-section[data-testid="stSidebar"][aria-expanded="true"] [data-testid="stSidebarCollapseButton"] {
     display: none !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
 }
-
 .block-container {
-    max-width: 1280px !important;
-    padding-top: 1.4rem !important;
-    padding-bottom: 3rem !important;
+    padding-top: 1.5rem !important;
+    padding-bottom: 2.5rem !important;
 }
-
-/* ---------------- Sidebar ---------------- */
+/* Sidebar */
 section[data-testid="stSidebar"] {
-    background: linear-gradient(180deg, #0B1220 0%, #0F172A 55%, #111C33 100%) !important;
+    background-color: #0F172A !important;
     border-right: 1px solid #1E293B !important;
 }
 section[data-testid="stSidebar"] .stMarkdown,
@@ -1120,41 +1088,23 @@ section[data-testid="stSidebar"] [data-testid="stCaptionContainer"] {
     color: #94A3B8 !important;
 }
 section[data-testid="stSidebar"] hr {
-    border-color: rgba(148, 163, 184, 0.18) !important;
+    border-color: #1E293B !important;
 }
 section[data-testid="stSidebar"] .stButton > button[kind="secondary"] {
-    background: rgba(30, 41, 59, 0.88) !important;
+    background-color: #1E293B !important;
     color: #E2E8F0 !important;
     border: 1px solid #334155 !important;
-    border-radius: 11px !important;
 }
 section[data-testid="stSidebar"] .stButton > button[kind="secondary"]:hover {
-    background: #24344D !important;
-    border-color: #60A5FA !important;
+    background-color: #273549 !important;
     color: #FFFFFF !important;
 }
 section[data-testid="stSidebar"] .stButton > button[kind="primary"] {
-    background: linear-gradient(135deg, #2563EB 0%, #0284C7 100%) !important;
+    background: linear-gradient(135deg, #2563EB 0%, #0EA5E9 100%) !important;
     color: #FFFFFF !important;
-    border: 1px solid rgba(147, 197, 253, 0.35) !important;
-    border-radius: 11px !important;
-    box-shadow: 0 6px 16px rgba(37, 99, 235, 0.35) !important;
+    border: none !important;
 }
-section[data-testid="stSidebar"] div[data-baseweb="select"] > div {
-    background-color: #162238 !important;
-    color: #F8FAFC !important;
-    border: 1.5px solid #334155 !important;
-    border-radius: 11px !important;
-}
-section[data-testid="stSidebar"] div[data-baseweb="select"] span,
-section[data-testid="stSidebar"] div[data-baseweb="select"] input,
-section[data-testid="stSidebar"] div[data-baseweb="select"] svg {
-    color: #F8FAFC !important;
-    -webkit-text-fill-color: #F8FAFC !important;
-    fill: #F8FAFC !important;
-}
-
-/* ---------------- Main Typography ---------------- */
+/* Main area text contrast across all tabs */
 [data-testid="stAppViewContainer"] .stMarkdown,
 [data-testid="stAppViewContainer"] .stMarkdown p,
 [data-testid="stAppViewContainer"] .stMarkdown li,
@@ -1173,154 +1123,56 @@ section[data-testid="stSidebar"] div[data-baseweb="select"] svg {
 [data-testid="stAppViewContainer"] [data-testid="stCaptionContainer"] {
     color: #475569 !important;
 }
-
-/* ---------------- Dropdowns & Portal Menus ---------------- */
+/* Hero / Header override so text is always crisp and readable on dark gradient */
+[data-testid="stAppViewContainer"] .fs-hero,
+[data-testid="stAppViewContainer"] .fs-hero h1,
+[data-testid="stAppViewContainer"] .fs-hero h2,
+[data-testid="stAppViewContainer"] .fs-hero h3,
+[data-testid="stAppViewContainer"] .fs-hero p,
+[data-testid="stAppViewContainer"] .fs-hero div,
+[data-testid="stAppViewContainer"] .fs-hero span,
+[data-testid="stAppViewContainer"] .fs-hero strong {
+    color: #FFFFFF !important;
+    opacity: 1 !important;
+}
+[data-testid="stAppViewContainer"] .fs-hero p {
+    color: #E2E8F0 !important;
+}
+[data-testid="stAppViewContainer"] .fs-hero .fs-badge-ok {
+    background: rgba(16, 185, 129, 0.22) !important;
+    color: #A7F3D0 !important;
+    border: 1px solid rgba(52, 211, 153, 0.55) !important;
+}
+/* Alerts / Info / Warning / Error boxes */
+[data-testid="stAlert"] {
+    background-color: #FFFFFF !important;
+    color: #0F172A !important;
+    border: 1px solid #CBD5E1 !important;
+    border-radius: 12px !important;
+}
+[data-testid="stAlert"] p, [data-testid="stAlert"] div {
+    color: #0F172A !important;
+}
+/* Inputs & Select */
+.stTextInput > div > div > input,
+.stTextArea > div > div > textarea {
+    background-color: #FFFFFF !important;
+    color: #0F172A !important;
+    border: 1.5px solid #CBD5E1 !important;
+    border-radius: 12px !important;
+    padding: 0.65rem 0.9rem !important;
+    font-size: 0.95rem !important;
+}
 div[data-baseweb="select"] > div {
     background-color: #FFFFFF !important;
     color: #0F172A !important;
     border: 1.5px solid #CBD5E1 !important;
     border-radius: 12px !important;
-    min-height: 44px !important;
-    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05) !important;
 }
-div[data-baseweb="select"] > div:hover {
-    border-color: #3B82F6 !important;
-}
-div[data-baseweb="select"] > div:focus-within {
-    border-color: #1D4ED8 !important;
-    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.16) !important;
-}
-div[data-baseweb="select"] span,
-div[data-baseweb="select"] input {
-    color: #0F172A !important;
-    -webkit-text-fill-color: #0F172A !important;
-}
-div[data-baseweb="select"] svg {
-    color: #334155 !important;
-    fill: #334155 !important;
-}
-
-div[data-baseweb="popover"],
-div[data-baseweb="popover"] > div,
-ul[role="listbox"],
-[data-testid="stSelectboxVirtualDropdown"] {
-    background-color: #FFFFFF !important;
-    color: #0F172A !important;
-    border: 1px solid #CBD5E1 !important;
-    border-radius: 12px !important;
-    box-shadow: 0 12px 28px rgba(15, 23, 42, 0.14) !important;
-}
-ul[role="listbox"] li,
-li[role="option"],
-div[data-baseweb="menu"] li {
-    background-color: #FFFFFF !important;
+div[data-baseweb="select"] span {
     color: #0F172A !important;
 }
-ul[role="listbox"] li:hover,
-li[role="option"]:hover,
-div[data-baseweb="menu"] li:hover {
-    background-color: #EFF6FF !important;
-    color: #1D4ED8 !important;
-}
-li[role="option"][aria-selected="true"],
-ul[role="listbox"] li[aria-selected="true"] {
-    background-color: #DBEAFE !important;
-    color: #1E3A8A !important;
-    font-weight: 700 !important;
-}
-
-/* ---------------- Inputs, Uploader, Alerts & Expanders ---------------- */
-.stTextInput > div > div > input,
-.stTextArea > div > div > textarea {
-    background-color: #FFFFFF !important;
-    color: #0F172A !important;
-    -webkit-text-fill-color: #0F172A !important;
-    border: 1.5px solid #CBD5E1 !important;
-    border-radius: 12px !important;
-    padding: 0.65rem 0.9rem !important;
-}
-
-[data-testid="stFileUploaderDropzone"] {
-    background-color: #FFFFFF !important;
-    border: 1.5px dashed #93C5FD !important;
-    border-radius: 16px !important;
-    color: #0F172A !important;
-}
-[data-testid="stFileUploaderDropzone"] button {
-    background-color: #EFF6FF !important;
-    color: #1D4ED8 !important;
-    border: 1px solid #BFDBFE !important;
-    border-radius: 10px !important;
-    font-weight: 600 !important;
-}
-[data-testid="stFileUploaderFile"] {
-    background-color: #F8FAFC !important;
-    color: #0F172A !important;
-    border: 1px solid #E2E8F0 !important;
-    border-radius: 10px !important;
-}
-
-[data-testid="stAlert"] {
-    background-color: #FFFFFF !important;
-    color: #0F172A !important;
-    border: 1px solid #CBD5E1 !important;
-    border-left: 4px solid #2563EB !important;
-    border-radius: 12px !important;
-}
-[data-testid="stAlert"][data-baseweb="notification"] svg {
-    fill: #2563EB !important;
-}
-
-[data-testid="stExpander"] {
-    background-color: #FFFFFF !important;
-    border: 1px solid #E2E8F0 !important;
-    border-radius: 12px !important;
-}
-[data-testid="stExpander"] summary {
-    color: #0F172A !important;
-    font-weight: 600 !important;
-}
-
-[data-testid="stDataFrame"] {
-    background-color: #FFFFFF !important;
-    border: 1px solid #E2E8F0 !important;
-    border-radius: 14px !important;
-    overflow: hidden !important;
-}
-
-.stProgress > div > div > div {
-    background-color: #E2E8F0 !important;
-    border-radius: 999px !important;
-}
-.stProgress > div > div > div > div {
-    background: linear-gradient(90deg, #1D4ED8 0%, #0EA5E9 100%) !important;
-    border-radius: 999px !important;
-}
-
-/* ---------------- Chat Bot Surfaces ---------------- */
-[data-testid="stChatMessage"] {
-    background-color: #FFFFFF !important;
-    border: 1px solid #E2E8F0 !important;
-    border-radius: 16px !important;
-    padding: 0.9rem 1.1rem !important;
-    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04) !important;
-}
-[data-testid="stChatInput"],
-[data-testid="stChatInput"] > div,
-[data-testid="stChatInput"] textarea {
-    background-color: #FFFFFF !important;
-    color: #0F172A !important;
-    -webkit-text-fill-color: #0F172A !important;
-    border-color: #CBD5E1 !important;
-    border-radius: 14px !important;
-}
-[data-testid="stChatInput"] button {
-    background: linear-gradient(135deg, #1D4ED8 0%, #2563EB 100%) !important;
-    color: #FFFFFF !important;
-    border-radius: 10px !important;
-}
-
-/* ---------------- Buttons ---------------- */
+/* Buttons */
 [data-testid="stAppViewContainer"] .stButton > button[kind="primary"],
 [data-testid="stAppViewContainer"] .stFormSubmitButton > button[kind="primary"] {
     background: linear-gradient(135deg, #1D4ED8 0%, #2563EB 100%) !important;
@@ -1329,18 +1181,13 @@ ul[role="listbox"] li[aria-selected="true"] {
     border-radius: 12px !important;
     font-weight: 600 !important;
     padding: 0.55rem 1rem !important;
-    box-shadow: 0 4px 12px rgba(29, 78, 216, 0.22) !important;
 }
 [data-testid="stAppViewContainer"] .stButton > button[kind="secondary"] {
     background-color: #FFFFFF !important;
     color: #0F172A !important;
     border: 1px solid #CBD5E1 !important;
     border-radius: 12px !important;
-    font-weight: 600 !important;
-}
-[data-testid="stAppViewContainer"] .stButton > button[kind="secondary"]:hover {
-    background-color: #F8FAFC !important;
-    border-color: #93C5FD !important;
+    font-weight: 500 !important;
 }
 [data-testid="stDownloadButton"] > button {
     background-color: #FFFFFF !important;
@@ -1354,8 +1201,7 @@ ul[role="listbox"] li[aria-selected="true"] {
     color: #FFFFFF !important;
     border: none !important;
 }
-
-/* ---------------- Brand, Cards & Batch Components ---------------- */
+/* Cards & Brand */
 .fs-logo-row {
     display: flex;
     align-items: center;
@@ -1396,49 +1242,25 @@ ul[role="listbox"] li[aria-selected="true"] {
     border-radius: 18px;
     padding: 24px 28px;
     margin-bottom: 18px;
-    box-shadow: 0 10px 26px rgba(15, 23, 42, 0.14);
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.12);
 }
-[data-testid="stAppViewContainer"] .fs-hero,
-[data-testid="stAppViewContainer"] .fs-hero h1,
-[data-testid="stAppViewContainer"] .fs-hero h2,
-[data-testid="stAppViewContainer"] .fs-hero h3,
-[data-testid="stAppViewContainer"] .fs-hero p,
-[data-testid="stAppViewContainer"] .fs-hero div,
-[data-testid="stAppViewContainer"] .fs-hero span,
-[data-testid="stAppViewContainer"] .fs-hero strong {
-    color: #FFFFFF !important;
-    opacity: 1 !important;
-}
-[data-testid="stAppViewContainer"] .fs-hero p {
-    color: #E2E8F0 !important;
-}
-[data-testid="stAppViewContainer"] .fs-hero .fs-badge-ok {
-    background: rgba(16, 185, 129, 0.22) !important;
-    color: #A7F3D0 !important;
-    border: 1px solid rgba(52, 211, 153, 0.55) !important;
-}
-.fs-sync-bar {
-    display: flex;
-    align-items: center;
-    justify-content: flex-end;
-    min-height: 44px;
-    margin-top: 24px;
-    font-size: 0.86rem;
-    color: #475569;
+.fs-hero h1 {
+    font-weight: 800 !important;
+    letter-spacing: -0.02em;
 }
 .fs-kpi {
     background: #FFFFFF;
     border: 1px solid #E2E8F0;
     border-radius: 14px;
     padding: 16px 18px;
-    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
 }
 .fs-kpi-title {
-    font-size: 0.76rem;
+    font-size: 0.78rem;
     color: #64748B;
     font-weight: 700;
     text-transform: uppercase;
-    letter-spacing: 0.05em;
+    letter-spacing: 0.04em;
 }
 .fs-kpi-value {
     font-size: 1.45rem;
@@ -1451,7 +1273,7 @@ ul[role="listbox"] li[aria-selected="true"] {
     border: 1px solid #E2E8F0;
     border-radius: 16px;
     padding: 20px;
-    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
     margin-bottom: 12px;
 }
 .fs-panel h4 {
@@ -1481,54 +1303,6 @@ ul[role="listbox"] li[aria-selected="true"] {
     padding: 12px 16px;
     font-size: 0.92rem;
     font-weight: 600;
-}
-.fs-batch-card {
-    background: #FFFFFF;
-    border: 1px solid #CBD5E1;
-    border-radius: 16px;
-    padding: 16px 18px;
-    margin: 12px 0;
-    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
-}
-.fs-batch-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-    margin-bottom: 6px;
-}
-.fs-batch-title {
-    font-weight: 700;
-    color: #0F172A;
-    font-size: 0.98rem;
-}
-.fs-batch-pill {
-    background: #EFF6FF;
-    color: #1D4ED8;
-    border: 1px solid #BFDBFE;
-    border-radius: 999px;
-    padding: 3px 10px;
-    font-size: 0.78rem;
-    font-weight: 700;
-}
-.fs-file-badge {
-    background: #F8FAFC;
-    border: 1px solid #E2E8F0;
-    border-radius: 10px;
-    padding: 9px 12px;
-    color: #0F172A;
-    font-size: 0.88rem;
-    font-weight: 600;
-    margin-bottom: 8px;
-}
-.fs-doc-row {
-    background: #FFFFFF;
-    border: 1px solid #E2E8F0;
-    border-radius: 12px;
-    padding: 11px 14px;
-    margin-bottom: 8px;
-    color: #0F172A;
-    box-shadow: 0 1px 4px rgba(15, 23, 42, 0.03);
 }
 </style>
 """,
@@ -1625,8 +1399,8 @@ def render_active_company_bar(tab_label: str) -> None:
     with col_info:
         active_text = selected_company if selected_company else SELECT_COMPANY_PLACEHOLDER
         st.markdown(
-            f'<div class="fs-sync-bar">'
-            f'Synced across all tabs &bull;&nbsp;<strong>{escape(active_text)}</strong></div>',
+            f'<div style="margin-top:28px;font-size:0.85rem;color:#475569;text-align:right;">'
+            f'Synced across all tabs • <strong>{escape(active_text)}</strong></div>',
             unsafe_allow_html=True,
         )
 
