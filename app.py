@@ -1042,7 +1042,7 @@ init_state()
 st.markdown(
     """
 <style>
-:root, .stApp, [data-testid="stAppViewContainer"] {
+:root, .stApp, [data-testid="stAppViewContainer"], [data-testid="stMain"], .main {
     background-color: #F4F7FC !important;
     color: #0F172A !important;
     color-scheme: light !important;
@@ -1056,10 +1056,10 @@ st.markdown(
 header[data-testid="stHeader"] {
     background: transparent !important;
     box-shadow: none !important;
-    height: 3.25rem !important;
+    height: 2.5rem !important;
     pointer-events: none !important;
-    z-index: 999990 !important;
 }
+/* Sidebar collapse/expand arrow removed */
 [data-testid="stSidebarCollapseButton"],
 [data-testid="stSidebarCollapsedControl"],
 [data-testid="collapsedControl"],
@@ -1104,7 +1104,7 @@ section[data-testid="stSidebar"] .stButton > button[kind="primary"] {
     color: #FFFFFF !important;
     border: none !important;
 }
-/* Main area text contrast across all tabs */
+/* Main area typography */
 [data-testid="stAppViewContainer"] .stMarkdown,
 [data-testid="stAppViewContainer"] .stMarkdown p,
 [data-testid="stAppViewContainer"] .stMarkdown li,
@@ -1123,7 +1123,7 @@ section[data-testid="stSidebar"] .stButton > button[kind="primary"] {
 [data-testid="stAppViewContainer"] [data-testid="stCaptionContainer"] {
     color: #475569 !important;
 }
-/* Hero / Header override so text is always crisp and readable on dark gradient */
+/* Hero banner */
 [data-testid="stAppViewContainer"] .fs-hero,
 [data-testid="stAppViewContainer"] .fs-hero h1,
 [data-testid="stAppViewContainer"] .fs-hero h2,
@@ -1143,17 +1143,26 @@ section[data-testid="stSidebar"] .stButton > button[kind="primary"] {
     color: #A7F3D0 !important;
     border: 1px solid rgba(52, 211, 153, 0.55) !important;
 }
-/* Alerts / Info / Warning / Error boxes */
-[data-testid="stAlert"] {
-    background-color: #FFFFFF !important;
+/* Alerts / Info / Warning / Error boxes (high-contrast light cards) */
+[data-testid="stAlert"],
+div[data-baseweb="notification"] {
+    background-color: #EFF6FF !important;
     color: #0F172A !important;
-    border: 1px solid #CBD5E1 !important;
+    border: 1px solid #93C5FD !important;
     border-radius: 12px !important;
+    opacity: 1 !important;
 }
-[data-testid="stAlert"] p, [data-testid="stAlert"] div {
+[data-testid="stAlert"] *,
+div[data-baseweb="notification"] * {
     color: #0F172A !important;
+    opacity: 1 !important;
 }
-/* Inputs & Select */
+[data-testid="stAlert"] svg,
+div[data-baseweb="notification"] svg {
+    fill: #1D4ED8 !important;
+    color: #1D4ED8 !important;
+}
+/* Text inputs */
 .stTextInput > div > div > input,
 .stTextArea > div > div > textarea {
     background-color: #FFFFFF !important;
@@ -1163,31 +1172,104 @@ section[data-testid="stSidebar"] .stButton > button[kind="primary"] {
     padding: 0.65rem 0.9rem !important;
     font-size: 0.95rem !important;
 }
-div[data-baseweb="select"] > div {
+/* Selectbox & dropdown menus (main area) */
+[data-testid="stAppViewContainer"] [data-baseweb="select"] > div,
+[data-testid="stAppViewContainer"] [data-baseweb="select"] [data-baseweb="input"],
+[data-testid="stAppViewContainer"] [data-baseweb="select"] input {
     background-color: #FFFFFF !important;
     color: #0F172A !important;
-    border: 1.5px solid #CBD5E1 !important;
+    -webkit-text-fill-color: #0F172A !important;
+    border-color: #CBD5E1 !important;
     border-radius: 12px !important;
+    opacity: 1 !important;
 }
-div[data-baseweb="select"] span {
+[data-testid="stAppViewContainer"] [data-baseweb="select"] span,
+[data-testid="stAppViewContainer"] [data-baseweb="select"] div,
+[data-testid="stAppViewContainer"] [data-baseweb="select"] svg {
+    color: #0F172A !important;
+    fill: #0F172A !important;
+    opacity: 1 !important;
+}
+[data-baseweb="popover"] > div,
+[data-baseweb="popover"] ul,
+[data-baseweb="menu"] {
+    background-color: #FFFFFF !important;
+    color: #0F172A !important;
+    border: 1px solid #CBD5E1 !important;
+}
+[data-baseweb="popover"] li,
+[data-baseweb="menu"] li,
+[role="option"] {
+    background-color: #FFFFFF !important;
     color: #0F172A !important;
 }
-/* Buttons */
+[role="option"]:hover,
+[aria-selected="true"] {
+    background-color: #EFF6FF !important;
+    color: #1D4ED8 !important;
+}
+/* File uploader dropzone & uploaded file chips */
+[data-testid="stFileUploader"] section,
+[data-testid="stFileUploaderDropzone"],
+[data-testid="stFileUploaderDropzone"] > div {
+    background-color: #FFFFFF !important;
+    color: #0F172A !important;
+    border: 1.5px dashed #94A3B8 !important;
+    border-radius: 14px !important;
+    opacity: 1 !important;
+}
+[data-testid="stFileUploaderDropzone"] span,
+[data-testid="stFileUploaderDropzone"] small,
+[data-testid="stFileUploaderDropzone"] div {
+    color: #334155 !important;
+}
+[data-testid="stFileUploaderFile"],
+[data-testid="stFileUploaderFile"] > div,
+[data-testid="stFileUploader"] [data-testid="stFileUploaderFile"] {
+    background-color: #F1F5F9 !important;
+    color: #0F172A !important;
+    border: 1px solid #CBD5E1 !important;
+    border-radius: 10px !important;
+    opacity: 1 !important;
+}
+[data-testid="stFileUploaderFile"] *,
+[data-testid="stFileUploaderFileName"],
+[data-testid="stFileUploaderFileData"] {
+    color: #0F172A !important;
+    -webkit-text-fill-color: #0F172A !important;
+    opacity: 1 !important;
+}
+[data-testid="stFileUploaderDeleteBtn"] button,
+[data-testid="stFileUploaderDeleteBtn"] svg {
+    color: #334155 !important;
+    fill: #334155 !important;
+}
+/* Primary & Secondary buttons */
 [data-testid="stAppViewContainer"] .stButton > button[kind="primary"],
 [data-testid="stAppViewContainer"] .stFormSubmitButton > button[kind="primary"] {
     background: linear-gradient(135deg, #1D4ED8 0%, #2563EB 100%) !important;
     color: #FFFFFF !important;
+    -webkit-text-fill-color: #FFFFFF !important;
     border: none !important;
     border-radius: 12px !important;
     font-weight: 600 !important;
     padding: 0.55rem 1rem !important;
+    opacity: 1 !important;
 }
 [data-testid="stAppViewContainer"] .stButton > button[kind="secondary"] {
     background-color: #FFFFFF !important;
     color: #0F172A !important;
+    -webkit-text-fill-color: #0F172A !important;
     border: 1px solid #CBD5E1 !important;
     border-radius: 12px !important;
-    font-weight: 500 !important;
+    font-weight: 600 !important;
+    opacity: 1 !important;
+}
+[data-testid="stAppViewContainer"] .stButton > button[kind="secondary"]:hover {
+    background-color: #FEF2F2 !important;
+    color: #B91C1C !important;
+    -webkit-text-fill-color: #B91C1C !important;
+    border-color: #FCA5A5 !important;
 }
 [data-testid="stDownloadButton"] > button {
     background-color: #FFFFFF !important;
@@ -1304,85 +1386,6 @@ div[data-baseweb="select"] span {
     font-size: 0.92rem;
     font-weight: 600;
 }
-
-/* ---------------- Contrast & Dark-Widget Overrides ---------------- */
-[data-testid="stAlert"],
-[data-testid="stAlert"] > div,
-[data-testid="stAlert"] [data-testid="stMarkdownContainer"],
-[data-testid="stAlert"] [data-testid="stMarkdownContainer"] p,
-[data-testid="stAlert"] [data-testid="stMarkdownContainer"] strong,
-[data-testid="stAlert"] [data-testid="stMarkdownContainer"] code {
-    background-color: #EFF6FF !important;
-    color: #0F172A !important;
-    border-color: #93C5FD !important;
-    opacity: 1 !important;
-}
-[data-testid="stAlert"] svg {
-    fill: #1D4ED8 !important;
-    color: #1D4ED8 !important;
-}
-
-/* File uploader dropzone & uploaded file chips */
-[data-testid="stFileUploader"] section,
-[data-testid="stFileUploaderDropzone"],
-[data-testid="stFileUploaderDropzone"] > div {
-    background-color: #FFFFFF !important;
-    color: #0F172A !important;
-    border: 1.5px dashed #94A3B8 !important;
-    border-radius: 14px !important;
-}
-[data-testid="stFileUploaderDropzone"] span,
-[data-testid="stFileUploaderDropzone"] small,
-[data-testid="stFileUploaderDropzone"] div {
-    color: #334155 !important;
-}
-[data-testid="stFileUploaderFile"],
-[data-testid="stFileUploaderFile"] > div {
-    background-color: #F1F5F9 !important;
-    color: #0F172A !important;
-    border: 1px solid #CBD5E1 !important;
-    border-radius: 10px !important;
-}
-[data-testid="stFileUploaderFileName"],
-[data-testid="stFileUploaderFileData"],
-[data-testid="stFileUploaderFile"] small,
-[data-testid="stFileUploaderFile"] span {
-    color: #0F172A !important;
-}
-[data-testid="stFileUploaderDeleteBtn"] button,
-[data-testid="stFileUploaderDeleteBtn"] svg {
-    color: #334155 !important;
-    fill: #334155 !important;
-}
-
-/* Selectbox / BaseWeb dropdowns in main area */
-[data-testid="stAppViewContainer"] div[data-baseweb="select"] > div,
-[data-testid="stAppViewContainer"] div[data-baseweb="select"] ul,
-[data-testid="stAppViewContainer"] div[data-baseweb="popover"] > div {
-    background-color: #FFFFFF !important;
-    color: #0F172A !important;
-    border-color: #CBD5E1 !important;
-}
-[data-testid="stAppViewContainer"] div[data-baseweb="select"] span,
-[data-testid="stAppViewContainer"] div[data-baseweb="select"] svg,
-[data-testid="stAppViewContainer"] div[data-baseweb="popover"] li {
-    color: #0F172A !important;
-    fill: #0F172A !important;
-}
-
-/* Remove-document minus button in main area */
-[data-testid="stAppViewContainer"] .stButton > button[kind="secondary"] {
-    background-color: #FFFFFF !important;
-    color: #0F172A !important;
-    border: 1px solid #CBD5E1 !important;
-    opacity: 1 !important;
-}
-[data-testid="stAppViewContainer"] .stButton > button[kind="secondary"]:hover {
-    background-color: #FEF2F2 !important;
-    color: #B91C1C !important;
-    border-color: #FCA5A5 !important;
-}
-
 </style>
 """,
     unsafe_allow_html=True,
