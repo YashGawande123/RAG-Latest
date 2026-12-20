@@ -1419,6 +1419,74 @@ input::placeholder, textarea::placeholder { color: #8996AA !important; opacity: 
 .stButton > button[kind="primary"]:hover, .stFormSubmitButton > button[kind="primary"]:hover {
     filter: brightness(1.05) !important; box-shadow: 0 7px 17px rgba(49,88,217,.24) !important;
 }
+
+/* Final contrast fixes based on the supplied screenshots */
+[data-testid="stAlert"], .stAlert,
+[data-testid="stAlert"] > div,
+[data-testid="stAlert"] [data-testid="stAlertContent"] {
+    background: #EAF1FF !important;
+    color: #20345F !important;
+    border: 1px solid #C7D7FF !important;
+    border-radius: 12px !important;
+}
+[data-testid="stAlert"] p, [data-testid="stAlert"] span,
+[data-testid="stAlert"] div, .stAlert p, .stAlert span {
+    color: #20345F !important;
+    opacity: 1 !important;
+}
+/* Keep uploader file chips consistent with the light workspace */
+[data-testid="stFileUploader"] [data-testid="stFileUploaderFile"],
+[data-testid="stFileUploader"] [data-testid="stFileUploaderFile"] > div,
+[data-testid="stFileUploader"] ul,
+[data-testid="stFileUploader"] li {
+    background: #FFFFFF !important;
+    color: #20345F !important;
+    border-color: #D5DFF0 !important;
+    border-radius: 10px !important;
+}
+[data-testid="stFileUploader"] [data-testid="stFileUploaderFile"] *,
+[data-testid="stFileUploader"] li * {
+    color: #20345F !important;
+}
+[data-testid="stFileUploader"] [data-testid="stFileUploaderFile"] button {
+    background: #EEF3FF !important;
+    color: #3158D9 !important;
+    border: 1px solid #D5DFF0 !important;
+}
+/* Main company selector: white surface, navy text, blue focus ring */
+[data-testid="stAppViewContainer"] div[data-baseweb="select"] > div {
+    background: #FFFFFF !important;
+    color: #17233D !important;
+    border: 1px solid #C9D5E8 !important;
+    border-radius: 11px !important;
+}
+[data-testid="stAppViewContainer"] div[data-baseweb="select"] input,
+[data-testid="stAppViewContainer"] div[data-baseweb="select"] span {
+    color: #17233D !important;
+}
+[data-testid="stAppViewContainer"] div[data-baseweb="popover"],
+[data-testid="stAppViewContainer"] ul[role="listbox"] {
+    background: #FFFFFF !important;
+    border: 1px solid #DCE5F2 !important;
+}
+[data-testid="stAppViewContainer"] li[role="option"],
+[data-testid="stAppViewContainer"] li[role="option"] span {
+    background: #FFFFFF !important;
+    color: #17233D !important;
+}
+[data-testid="stAppViewContainer"] li[role="option"]:hover {
+    background: #EEF3FF !important;
+}
+/* Sidebar selector remains dark, but uses the same blue family and clear text */
+section[data-testid="stSidebar"] div[data-baseweb="select"] > div {
+    background: #202B49 !important;
+    color: #F8FAFC !important;
+    border: 1px solid #3A4A70 !important;
+}
+section[data-testid="stSidebar"] div[data-baseweb="select"] span,
+section[data-testid="stSidebar"] div[data-baseweb="select"] input {
+    color: #F8FAFC !important;
+}
 </style>
 """,
     unsafe_allow_html=True,
