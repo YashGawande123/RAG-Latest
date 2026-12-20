@@ -2102,4 +2102,5 @@ elif section == "Documents":
                     st.session_state.documents.pop(doc_id, None)
                     delete_doc_from_cache(doc_id)
                     st.rerun()
-```[cite: 2, 7, 9]
+
+
