@@ -1098,14 +1098,20 @@ st.markdown(
 header[data-testid="stHeader"] {
     background: transparent !important;
     box-shadow: none !important;
-    height: 3.25rem !important;
+    height: 3.5rem !important;
+    pointer-events: none !important;
     z-index: 999990 !important;
+}
+header[data-testid="stHeader"] * {
+    pointer-events: auto !important;
 }
 
 /* Re-expand button (shown when sidebar is collapsed) */
 [data-testid="collapsedControl"],
 [data-testid="stExpandSidebarButton"],
-[data-testid="stSidebarCollapsedControl"] {
+[data-testid="stSidebarCollapsedControl"],
+div[data-testid="stSidebarCollapsedControl"] > button,
+[data-testid="collapsedControl"] > button {
     display: flex !important;
     align-items: center !important;
     justify-content: center !important;
@@ -1115,14 +1121,14 @@ header[data-testid="stHeader"] {
     position: fixed !important;
     top: 12px !important;
     left: 12px !important;
-    z-index: 1000005 !important;
+    z-index: 1000050 !important;
     background-color: #0F172A !important;
     color: #FFFFFF !important;
     border: 1px solid #334155 !important;
     border-radius: 10px !important;
-    width: 38px !important;
-    height: 38px !important;
-    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.18) !important;
+    width: 40px !important;
+    height: 40px !important;
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.22) !important;
     cursor: pointer !important;
 }
 
@@ -1135,6 +1141,8 @@ header[data-testid="stHeader"] {
     width: 100% !important;
     height: 100% !important;
     color: #FFFFFF !important;
+    background: transparent !important;
+    border: none !important;
 }
 
 [data-testid="collapsedControl"] svg,
@@ -1144,6 +1152,8 @@ header[data-testid="stHeader"] {
     color: #FFFFFF !important;
     fill: #FFFFFF !important;
     stroke: #FFFFFF !important;
+    visibility: visible !important;
+    opacity: 1 !important;
 }
 
 /* Collapse button (inside expanded sidebar) */
@@ -1159,6 +1169,7 @@ header[data-testid="stHeader"] {
     border-radius: 8px !important;
     width: 34px !important;
     height: 34px !important;
+    z-index: 1000050 !important;
 }
 .block-container {
     padding-top: 1.5rem !important;
@@ -2091,3 +2102,4 @@ elif section == "Documents":
                     st.session_state.documents.pop(doc_id, None)
                     delete_doc_from_cache(doc_id)
                     st.rerun()
+```[cite: 2, 7, 9]
