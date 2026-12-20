@@ -1059,7 +1059,6 @@ header[data-testid="stHeader"] {
     height: 2.5rem !important;
     pointer-events: none !important;
 }
-/* Sidebar collapse/expand arrow removed */
 [data-testid="stSidebarCollapseButton"],
 [data-testid="stSidebarCollapsedControl"],
 [data-testid="collapsedControl"],
@@ -1091,17 +1090,20 @@ section[data-testid="stSidebar"] hr {
     border-color: #1E293B !important;
 }
 section[data-testid="stSidebar"] .stButton > button[kind="secondary"] {
-    background-color: #1E293B !important;
-    color: #E2E8F0 !important;
-    border: 1px solid #334155 !important;
+    background-color: #FFFFFF !important;
+    color: #000000 !important;
+    -webkit-text-fill-color: #000000 !important;
+    border: 1px solid #CBD5E1 !important;
 }
 section[data-testid="stSidebar"] .stButton > button[kind="secondary"]:hover {
-    background-color: #273549 !important;
-    color: #FFFFFF !important;
+    background-color: #F1F5F9 !important;
+    color: #000000 !important;
+    -webkit-text-fill-color: #000000 !important;
 }
 section[data-testid="stSidebar"] .stButton > button[kind="primary"] {
     background: linear-gradient(135deg, #2563EB 0%, #0EA5E9 100%) !important;
     color: #FFFFFF !important;
+    -webkit-text-fill-color: #FFFFFF !important;
     border: none !important;
 }
 /* Main area typography */
@@ -1143,7 +1145,7 @@ section[data-testid="stSidebar"] .stButton > button[kind="primary"] {
     color: #A7F3D0 !important;
     border: 1px solid rgba(52, 211, 153, 0.55) !important;
 }
-/* Alerts / Info / Warning / Error boxes (high-contrast light cards) */
+/* Alerts */
 [data-testid="stAlert"],
 div[data-baseweb="notification"] {
     background-color: #EFF6FF !important;
@@ -1162,7 +1164,7 @@ div[data-baseweb="notification"] svg {
     fill: #1D4ED8 !important;
     color: #1D4ED8 !important;
 }
-/* Text inputs */
+/* Inputs & dropdowns */
 .stTextInput > div > div > input,
 .stTextArea > div > div > textarea {
     background-color: #FFFFFF !important;
@@ -1172,7 +1174,6 @@ div[data-baseweb="notification"] svg {
     padding: 0.65rem 0.9rem !important;
     font-size: 0.95rem !important;
 }
-/* Selectbox & dropdown menus (main area) */
 [data-testid="stAppViewContainer"] [data-baseweb="select"] > div,
 [data-testid="stAppViewContainer"] [data-baseweb="select"] [data-baseweb="input"],
 [data-testid="stAppViewContainer"] [data-baseweb="select"] input {
@@ -1208,7 +1209,7 @@ div[data-baseweb="notification"] svg {
     background-color: #EFF6FF !important;
     color: #1D4ED8 !important;
 }
-/* File uploader dropzone & uploaded file chips */
+/* File uploader */
 [data-testid="stFileUploader"] section,
 [data-testid="stFileUploaderDropzone"],
 [data-testid="stFileUploaderDropzone"] > div {
@@ -1244,44 +1245,39 @@ div[data-baseweb="notification"] svg {
     color: #334155 !important;
     fill: #334155 !important;
 }
-/* Primary & Secondary buttons */
+/* Buttons: black text on white background */
+[data-testid="stAppViewContainer"] .stButton > button,
+[data-testid="stAppViewContainer"] .stFormSubmitButton > button,
 [data-testid="stAppViewContainer"] .stButton > button[kind="primary"],
-[data-testid="stAppViewContainer"] .stFormSubmitButton > button[kind="primary"] {
-    background: linear-gradient(135deg, #1D4ED8 0%, #2563EB 100%) !important;
-    color: #FFFFFF !important;
-    -webkit-text-fill-color: #FFFFFF !important;
-    border: none !important;
+[data-testid="stAppViewContainer"] .stButton > button[kind="secondary"],
+[data-testid="stAppViewContainer"] .stFormSubmitButton > button[kind="primary"],
+[data-testid="stAppViewContainer"] .stFormSubmitButton > button[kind="secondary"] {
+    background-color: #FFFFFF !important;
+    background-image: none !important;
+    color: #000000 !important;
+    -webkit-text-fill-color: #000000 !important;
+    border: 1px solid #CBD5E1 !important;
     border-radius: 12px !important;
     font-weight: 600 !important;
     padding: 0.55rem 1rem !important;
     opacity: 1 !important;
 }
-[data-testid="stAppViewContainer"] .stButton > button[kind="secondary"] {
+[data-testid="stAppViewContainer"] .stButton > button:hover,
+[data-testid="stAppViewContainer"] .stFormSubmitButton > button:hover {
+    background-color: #F1F5F9 !important;
+    color: #000000 !important;
+    -webkit-text-fill-color: #000000 !important;
+    border-color: #94A3B8 !important;
+}
+[data-testid="stDownloadButton"] > button,
+[data-testid="stDownloadButton"] > button[kind="primary"] {
     background-color: #FFFFFF !important;
-    color: #0F172A !important;
-    -webkit-text-fill-color: #0F172A !important;
+    background-image: none !important;
+    color: #000000 !important;
+    -webkit-text-fill-color: #000000 !important;
     border: 1px solid #CBD5E1 !important;
     border-radius: 12px !important;
     font-weight: 600 !important;
-    opacity: 1 !important;
-}
-[data-testid="stAppViewContainer"] .stButton > button[kind="secondary"]:hover {
-    background-color: #FEF2F2 !important;
-    color: #B91C1C !important;
-    -webkit-text-fill-color: #B91C1C !important;
-    border-color: #FCA5A5 !important;
-}
-[data-testid="stDownloadButton"] > button {
-    background-color: #FFFFFF !important;
-    color: #0F172A !important;
-    border: 1.5px solid #2563EB !important;
-    border-radius: 12px !important;
-    font-weight: 600 !important;
-}
-[data-testid="stDownloadButton"] > button[kind="primary"] {
-    background: linear-gradient(135deg, #1D4ED8 0%, #2563EB 100%) !important;
-    color: #FFFFFF !important;
-    border: none !important;
 }
 /* Cards & Brand */
 .fs-logo-row {
