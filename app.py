@@ -1098,79 +1098,15 @@ st.markdown(
 header[data-testid="stHeader"] {
     background: transparent !important;
     box-shadow: none !important;
-    height: 3.5rem !important;
-    pointer-events: none !important;
+    height: 3.25rem !important;
     z-index: 999990 !important;
 }
-header[data-testid="stHeader"] * {
-    pointer-events: auto !important;
+[data-testid="collapsedControl"], [data-testid="stExpandSidebarButton"], [data-testid="stSidebarCollapsedControl"], [data-testid="stSidebarCollapseButton"] {
+    display: none !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
 }
 
-/* Re-expand button (shown when sidebar is collapsed) */
-[data-testid="collapsedControl"],
-[data-testid="stExpandSidebarButton"],
-[data-testid="stSidebarCollapsedControl"],
-div[data-testid="stSidebarCollapsedControl"] > button,
-[data-testid="collapsedControl"] > button {
-    display: flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-    visibility: visible !important;
-    opacity: 1 !important;
-    pointer-events: auto !important;
-    position: fixed !important;
-    top: 12px !important;
-    left: 12px !important;
-    z-index: 1000050 !important;
-    background-color: #0F172A !important;
-    color: #FFFFFF !important;
-    border: 1px solid #334155 !important;
-    border-radius: 10px !important;
-    width: 40px !important;
-    height: 40px !important;
-    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.22) !important;
-    cursor: pointer !important;
-}
-
-[data-testid="collapsedControl"] button,
-[data-testid="stSidebarCollapsedControl"] button,
-[data-testid="stExpandSidebarButton"] button {
-    display: flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-    width: 100% !important;
-    height: 100% !important;
-    color: #FFFFFF !important;
-    background: transparent !important;
-    border: none !important;
-}
-
-[data-testid="collapsedControl"] svg,
-[data-testid="stSidebarCollapsedControl"] svg,
-[data-testid="stExpandSidebarButton"] svg,
-[data-testid="stSidebarCollapseButton"] svg {
-    color: #FFFFFF !important;
-    fill: #FFFFFF !important;
-    stroke: #FFFFFF !important;
-    visibility: visible !important;
-    opacity: 1 !important;
-}
-
-/* Collapse button (inside expanded sidebar) */
-[data-testid="stSidebarCollapseButton"] {
-    display: flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-    visibility: visible !important;
-    opacity: 1 !important;
-    pointer-events: auto !important;
-    background-color: #1E293B !important;
-    border: 1px solid #334155 !important;
-    border-radius: 8px !important;
-    width: 34px !important;
-    height: 34px !important;
-    z-index: 1000050 !important;
-}
 .block-container {
     padding-top: 1.5rem !important;
     padding-bottom: 2.5rem !important;
@@ -2102,5 +2038,3 @@ elif section == "Documents":
                     st.session_state.documents.pop(doc_id, None)
                     delete_doc_from_cache(doc_id)
                     st.rerun()
-
-
