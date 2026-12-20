@@ -1304,6 +1304,85 @@ div[data-baseweb="select"] span {
     font-size: 0.92rem;
     font-weight: 600;
 }
+
+/* ---------------- Contrast & Dark-Widget Overrides ---------------- */
+[data-testid="stAlert"],
+[data-testid="stAlert"] > div,
+[data-testid="stAlert"] [data-testid="stMarkdownContainer"],
+[data-testid="stAlert"] [data-testid="stMarkdownContainer"] p,
+[data-testid="stAlert"] [data-testid="stMarkdownContainer"] strong,
+[data-testid="stAlert"] [data-testid="stMarkdownContainer"] code {
+    background-color: #EFF6FF !important;
+    color: #0F172A !important;
+    border-color: #93C5FD !important;
+    opacity: 1 !important;
+}
+[data-testid="stAlert"] svg {
+    fill: #1D4ED8 !important;
+    color: #1D4ED8 !important;
+}
+
+/* File uploader dropzone & uploaded file chips */
+[data-testid="stFileUploader"] section,
+[data-testid="stFileUploaderDropzone"],
+[data-testid="stFileUploaderDropzone"] > div {
+    background-color: #FFFFFF !important;
+    color: #0F172A !important;
+    border: 1.5px dashed #94A3B8 !important;
+    border-radius: 14px !important;
+}
+[data-testid="stFileUploaderDropzone"] span,
+[data-testid="stFileUploaderDropzone"] small,
+[data-testid="stFileUploaderDropzone"] div {
+    color: #334155 !important;
+}
+[data-testid="stFileUploaderFile"],
+[data-testid="stFileUploaderFile"] > div {
+    background-color: #F1F5F9 !important;
+    color: #0F172A !important;
+    border: 1px solid #CBD5E1 !important;
+    border-radius: 10px !important;
+}
+[data-testid="stFileUploaderFileName"],
+[data-testid="stFileUploaderFileData"],
+[data-testid="stFileUploaderFile"] small,
+[data-testid="stFileUploaderFile"] span {
+    color: #0F172A !important;
+}
+[data-testid="stFileUploaderDeleteBtn"] button,
+[data-testid="stFileUploaderDeleteBtn"] svg {
+    color: #334155 !important;
+    fill: #334155 !important;
+}
+
+/* Selectbox / BaseWeb dropdowns in main area */
+[data-testid="stAppViewContainer"] div[data-baseweb="select"] > div,
+[data-testid="stAppViewContainer"] div[data-baseweb="select"] ul,
+[data-testid="stAppViewContainer"] div[data-baseweb="popover"] > div {
+    background-color: #FFFFFF !important;
+    color: #0F172A !important;
+    border-color: #CBD5E1 !important;
+}
+[data-testid="stAppViewContainer"] div[data-baseweb="select"] span,
+[data-testid="stAppViewContainer"] div[data-baseweb="select"] svg,
+[data-testid="stAppViewContainer"] div[data-baseweb="popover"] li {
+    color: #0F172A !important;
+    fill: #0F172A !important;
+}
+
+/* Remove-document minus button in main area */
+[data-testid="stAppViewContainer"] .stButton > button[kind="secondary"] {
+    background-color: #FFFFFF !important;
+    color: #0F172A !important;
+    border: 1px solid #CBD5E1 !important;
+    opacity: 1 !important;
+}
+[data-testid="stAppViewContainer"] .stButton > button[kind="secondary"]:hover {
+    background-color: #FEF2F2 !important;
+    color: #B91C1C !important;
+    border-color: #FCA5A5 !important;
+}
+
 </style>
 """,
     unsafe_allow_html=True,
