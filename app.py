@@ -1042,8 +1042,8 @@ init_state()
 st.markdown(
     """
 <style>
-:root, .stApp, [data-testid="stAppViewContainer"] {
-    background-color: #F4F7FC !important;
+:root, .stApp, [data-testid="stAppViewContainer"], [data-testid="stMain"], .main {
+    background-color: #F6F8FC !important;
     color: #0F172A !important;
     color-scheme: light !important;
     font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif !important;
@@ -1097,8 +1097,9 @@ section[data-testid="stSidebar"][aria-expanded="true"] [data-testid="stSidebarCo
     margin-left: auto !important;
 }
 .block-container {
-    padding-top: 1.5rem !important;
-    padding-bottom: 2.5rem !important;
+    padding-top: 1.35rem !important;
+    padding-bottom: 2.75rem !important;
+    max-width: 1280px !important;
 }
 /* Sidebar */
 section[data-testid="stSidebar"] {
@@ -1121,18 +1122,25 @@ section[data-testid="stSidebar"] hr {
 section[data-testid="stSidebar"] .stButton > button[kind="secondary"] {
     background-color: #1E293B !important;
     color: #E2E8F0 !important;
+    -webkit-text-fill-color: #E2E8F0 !important;
     border: 1px solid #334155 !important;
+    border-radius: 12px !important;
+    font-weight: 600 !important;
 }
 section[data-testid="stSidebar"] .stButton > button[kind="secondary"]:hover {
     background-color: #273549 !important;
     color: #FFFFFF !important;
+    -webkit-text-fill-color: #FFFFFF !important;
 }
 section[data-testid="stSidebar"] .stButton > button[kind="primary"] {
     background: linear-gradient(135deg, #2563EB 0%, #0EA5E9 100%) !important;
     color: #FFFFFF !important;
+    -webkit-text-fill-color: #FFFFFF !important;
     border: none !important;
+    border-radius: 12px !important;
+    font-weight: 700 !important;
 }
-/* Main area text contrast across all tabs */
+/* Typography */
 [data-testid="stAppViewContainer"] .stMarkdown,
 [data-testid="stAppViewContainer"] .stMarkdown p,
 [data-testid="stAppViewContainer"] .stMarkdown li,
@@ -1151,7 +1159,7 @@ section[data-testid="stSidebar"] .stButton > button[kind="primary"] {
 [data-testid="stAppViewContainer"] [data-testid="stCaptionContainer"] {
     color: #475569 !important;
 }
-/* Hero / Header override so text is always crisp and readable on dark gradient */
+/* Hero banner */
 [data-testid="stAppViewContainer"] .fs-hero,
 [data-testid="stAppViewContainer"] .fs-hero h1,
 [data-testid="stAppViewContainer"] .fs-hero h2,
@@ -1171,65 +1179,121 @@ section[data-testid="stSidebar"] .stButton > button[kind="primary"] {
     color: #A7F3D0 !important;
     border: 1px solid rgba(52, 211, 153, 0.55) !important;
 }
-/* Alerts / Info / Warning / Error boxes */
-[data-testid="stAlert"] {
+/* Alerts */
+[data-testid="stAlert"],
+div[data-baseweb="notification"] {
     background-color: #FFFFFF !important;
     color: #0F172A !important;
     border: 1px solid #CBD5E1 !important;
+    border-left: 4px solid #1D4ED8 !important;
     border-radius: 12px !important;
+    opacity: 1 !important;
 }
-[data-testid="stAlert"] p, [data-testid="stAlert"] div {
+[data-testid="stAlert"] *,
+div[data-baseweb="notification"] * {
     color: #0F172A !important;
+    opacity: 1 !important;
 }
 /* Inputs & Select */
 .stTextInput > div > div > input,
 .stTextArea > div > div > textarea {
     background-color: #FFFFFF !important;
     color: #0F172A !important;
+    -webkit-text-fill-color: #0F172A !important;
     border: 1.5px solid #CBD5E1 !important;
     border-radius: 12px !important;
     padding: 0.65rem 0.9rem !important;
     font-size: 0.95rem !important;
 }
-div[data-baseweb="select"] > div {
+[data-testid="stAppViewContainer"] [data-baseweb="select"] > div,
+[data-testid="stAppViewContainer"] [data-baseweb="select"] [data-baseweb="input"],
+[data-testid="stAppViewContainer"] [data-baseweb="select"] input {
     background-color: #FFFFFF !important;
     color: #0F172A !important;
-    border: 1.5px solid #CBD5E1 !important;
+    -webkit-text-fill-color: #0F172A !important;
+    border-color: #CBD5E1 !important;
     border-radius: 12px !important;
+    opacity: 1 !important;
 }
-div[data-baseweb="select"] span {
+[data-testid="stAppViewContainer"] [data-baseweb="select"] span,
+[data-testid="stAppViewContainer"] [data-baseweb="select"] div,
+[data-testid="stAppViewContainer"] [data-baseweb="select"] svg {
     color: #0F172A !important;
+    fill: #0F172A !important;
+    opacity: 1 !important;
 }
-/* Buttons */
-[data-testid="stAppViewContainer"] .stButton > button[kind="primary"],
-[data-testid="stAppViewContainer"] .stFormSubmitButton > button[kind="primary"] {
-    background: linear-gradient(135deg, #1D4ED8 0%, #2563EB 100%) !important;
-    color: #FFFFFF !important;
-    border: none !important;
-    border-radius: 12px !important;
-    font-weight: 600 !important;
-    padding: 0.55rem 1rem !important;
-}
-[data-testid="stAppViewContainer"] .stButton > button[kind="secondary"] {
+[data-baseweb="popover"] > div,
+[data-baseweb="popover"] ul,
+[data-baseweb="menu"] {
     background-color: #FFFFFF !important;
     color: #0F172A !important;
     border: 1px solid #CBD5E1 !important;
-    border-radius: 12px !important;
-    font-weight: 500 !important;
 }
-[data-testid="stDownloadButton"] > button {
+[data-baseweb="popover"] li,
+[data-baseweb="menu"] li,
+[role="option"] {
     background-color: #FFFFFF !important;
     color: #0F172A !important;
-    border: 1.5px solid #2563EB !important;
+}
+[role="option"]:hover,
+[aria-selected="true"] {
+    background-color: #EFF6FF !important;
+    color: #1D4ED8 !important;
+}
+/* File uploader */
+[data-testid="stFileUploader"] section,
+[data-testid="stFileUploaderDropzone"],
+[data-testid="stFileUploaderDropzone"] > div {
+    background-color: #FFFFFF !important;
+    color: #0F172A !important;
+    border: 1.5px dashed #94A3B8 !important;
+    border-radius: 14px !important;
+    opacity: 1 !important;
+}
+[data-testid="stFileUploaderDropzone"] span,
+[data-testid="stFileUploaderDropzone"] small,
+[data-testid="stFileUploaderDropzone"] div {
+    color: #334155 !important;
+}
+[data-testid="stFileUploaderFile"],
+[data-testid="stFileUploaderFile"] > div,
+[data-testid="stFileUploader"] [data-testid="stFileUploaderFile"] {
+    background-color: #F1F5F9 !important;
+    color: #0F172A !important;
+    border: 1px solid #CBD5E1 !important;
+    border-radius: 10px !important;
+    opacity: 1 !important;
+}
+[data-testid="stFileUploaderFile"] *,
+[data-testid="stFileUploaderFileName"],
+[data-testid="stFileUploaderFileData"] {
+    color: #0F172A !important;
+    -webkit-text-fill-color: #0F172A !important;
+    opacity: 1 !important;
+}
+/* Main-area buttons: white background + black text */
+[data-testid="stAppViewContainer"] .stButton > button,
+[data-testid="stAppViewContainer"] .stFormSubmitButton > button,
+[data-testid="stDownloadButton"] > button {
+    background-color: #FFFFFF !important;
+    background-image: none !important;
+    color: #000000 !important;
+    -webkit-text-fill-color: #000000 !important;
+    border: 1.5px solid #CBD5E1 !important;
     border-radius: 12px !important;
     font-weight: 600 !important;
+    padding: 0.55rem 1rem !important;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05) !important;
 }
-[data-testid="stDownloadButton"] > button[kind="primary"] {
-    background: linear-gradient(135deg, #1D4ED8 0%, #2563EB 100%) !important;
-    color: #FFFFFF !important;
-    border: none !important;
+[data-testid="stAppViewContainer"] .stButton > button:hover,
+[data-testid="stAppViewContainer"] .stFormSubmitButton > button:hover,
+[data-testid="stDownloadButton"] > button:hover {
+    background-color: #F1F5F9 !important;
+    color: #000000 !important;
+    -webkit-text-fill-color: #000000 !important;
+    border-color: #1D4ED8 !important;
 }
-/* Cards & Brand */
+/* Cards, Badges & Batch Upload */
 .fs-logo-row {
     display: flex;
     align-items: center;
@@ -1332,29 +1396,59 @@ div[data-baseweb="select"] span {
     font-size: 0.92rem;
     font-weight: 600;
 }
-
-/* Requested button override: black text on white background */
-[data-testid="stAppViewContainer"] .stButton > button,
-[data-testid="stAppViewContainer"] .stFormSubmitButton > button,
-[data-testid="stDownloadButton"] > button {
-    background-color: #FFFFFF !important;
-    background-image: none !important;
-    color: #000000 !important;
-    -webkit-text-fill-color: #000000 !important;
-    border: 1.5px solid #CBD5E1 !important;
-    border-radius: 12px !important;
-    font-weight: 600 !important;
+.fs-batch-card {
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 14px;
+    padding: 14px 18px;
+    margin: 12px 0 14px;
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
 }
-[data-testid="stAppViewContainer"] .stButton > button:hover,
-[data-testid="stAppViewContainer"] .stFormSubmitButton > button:hover,
-[data-testid="stDownloadButton"] > button:hover {
-    background-color: #F1F5F9 !important;
-    color: #000000 !important;
-    -webkit-text-fill-color: #000000 !important;
-    border-color: #94A3B8 !important;
+.fs-batch-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 4px;
+}
+.fs-batch-title {
+    font-weight: 700;
+    color: #0F172A;
+    font-size: 0.98rem;
+}
+.fs-batch-pill {
+    background: #EFF6FF;
+    color: #1D4ED8;
+    border: 1px solid #BFDBFE;
+    border-radius: 999px;
+    padding: 2px 10px;
+    font-size: 0.76rem;
+    font-weight: 700;
+}
+.fs-file-badge {
+    background: #F8FAFC;
+    border: 1px solid #CBD5E1;
+    border-radius: 10px;
+    padding: 9px 12px;
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: #0F172A;
+    margin-bottom: 8px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.fs-doc-row {
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 12px;
+    padding: 11px 14px;
+    margin-bottom: 8px;
+    font-size: 0.92rem;
+    color: #0F172A;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.03);
 }
 </style>
-
 """,
     unsafe_allow_html=True,
 )
