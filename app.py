@@ -1314,6 +1314,111 @@ div[data-baseweb="select"] span {
     font-size: 0.92rem;
     font-weight: 600;
 }
+
+/* FinSight visual polish — presentation only */
+:root {
+    --fs-navy: #111A35;
+    --fs-blue: #3158D9;
+    --fs-blue-2: #4B72EB;
+    --fs-sky: #55A8E8;
+    --fs-ink: #17233D;
+    --fs-muted: #64748B;
+    --fs-line: #DCE5F2;
+    --fs-surface: #FFFFFF;
+    --fs-canvas: #F3F6FC;
+}
+[data-testid="stAppViewContainer"] {
+    background: radial-gradient(circle at 85% 0%, #E8EEFF 0%, #F3F6FC 38%, #F6F8FC 100%) !important;
+}
+.block-container { max-width: 1480px !important; padding-left: 2.2rem !important; padding-right: 2.2rem !important; }
+section[data-testid="stSidebar"] {
+    background: linear-gradient(180deg, #11172D 0%, #151E38 100%) !important;
+    border-right: 1px solid #253252 !important;
+}
+section[data-testid="stSidebar"] [data-testid="stVerticalBlock"] { gap: 0.65rem; }
+section[data-testid="stSidebar"] .stButton > button {
+    min-height: 42px !important; border-radius: 11px !important;
+    transition: background .18s ease, border-color .18s ease, transform .18s ease;
+}
+section[data-testid="stSidebar"] .stButton > button:hover { transform: translateY(-1px); }
+.fs-hero {
+    background: linear-gradient(112deg, #111A35 0%, #233B8D 54%, #4059D5 100%) !important;
+    border: 1px solid rgba(91, 129, 235, .38) !important;
+    border-radius: 20px !important;
+    box-shadow: 0 14px 32px rgba(31, 55, 120, .13) !important;
+}
+.fs-kpi, .fs-panel {
+    background: rgba(255,255,255,.96) !important;
+    border: 1px solid #E1E8F3 !important;
+    box-shadow: 0 5px 18px rgba(31, 55, 100, .055) !important;
+}
+.fs-kpi { border-top: 3px solid #5275E6 !important; padding: 17px 19px !important; }
+.fs-kpi-title { color: #71809A !important; letter-spacing: .065em !important; }
+.fs-kpi-value { color: #17233D !important; }
+.fs-panel { border-radius: 17px !important; transition: box-shadow .18s ease, transform .18s ease; }
+.fs-panel:hover { box-shadow: 0 10px 24px rgba(31,55,100,.09) !important; transform: translateY(-1px); }
+.fs-panel h4 { color: #1A2B50 !important; }
+.fs-panel p { color: #52627C !important; line-height: 1.65 !important; }
+/* Make every form control readable in the light workspace */
+.stTextInput input, .stTextArea textarea, div[data-baseweb="select"] > div,
+[data-testid="stNumberInput"] input, [data-testid="stDateInput"] input {
+    background: #FFFFFF !important; color: #17233D !important;
+    border: 1px solid #C9D5E8 !important; border-radius: 11px !important;
+    box-shadow: 0 1px 2px rgba(20,35,65,.03) !important;
+}
+.stTextInput input:focus, .stTextArea textarea:focus,
+div[data-baseweb="select"] > div:focus-within {
+    border-color: #5275E6 !important; box-shadow: 0 0 0 3px rgba(82,117,230,.13) !important;
+}
+input::placeholder, textarea::placeholder { color: #8996AA !important; opacity: 1 !important; }
+/* File uploader: replace the muddy dark drop zone with a clean blue-tinted surface */
+[data-testid="stFileUploader"] section {
+    background: #F7F9FF !important; border: 1.5px dashed #A9BCEB !important;
+    border-radius: 14px !important; padding: 14px !important;
+}
+[data-testid="stFileUploader"] section:hover { border-color: #5275E6 !important; background: #F0F4FF !important; }
+[data-testid="stFileUploader"] small, [data-testid="stFileUploader"] span,
+[data-testid="stFileUploader"] p { color: #53627B !important; }
+[data-testid="stFileUploader"] button {
+    background: #E9EFFF !important; color: #2447B5 !important;
+    border: 1px solid #C8D6FF !important; border-radius: 9px !important;
+}
+/* Chat messages and composer */
+[data-testid="stChatMessage"] {
+    background: #FFFFFF !important; border: 1px solid #E1E8F3 !important;
+    border-radius: 15px !important; padding: 14px 17px !important;
+    box-shadow: 0 3px 12px rgba(31,55,100,.045) !important;
+    margin-bottom: 12px !important;
+}
+[data-testid="stChatMessage"] p, [data-testid="stChatMessage"] li,
+[data-testid="stChatMessage"] span { color: #24324B !important; }
+[data-testid="stChatInput"] {
+    background: #FFFFFF !important; border: 1px solid #C9D5E8 !important;
+    border-radius: 15px !important; box-shadow: 0 6px 20px rgba(31,55,100,.08) !important;
+}
+[data-testid="stChatInput"] textarea {
+    background: #FFFFFF !important; color: #17233D !important;
+    border: 0 !important; box-shadow: none !important;
+}
+[data-testid="stChatInput"] button { color: #3158D9 !important; }
+/* Alerts, expanders, data tables and secondary surfaces */
+[data-testid="stAlert"] { background: #EEF4FF !important; border: 1px solid #C9D9FF !important; border-radius: 13px !important; }
+[data-testid="stAlert"] p, [data-testid="stAlert"] div { color: #233B70 !important; }
+[data-testid="stExpander"] {
+    background: #FFFFFF !important; border: 1px solid #E0E7F2 !important; border-radius: 12px !important;
+}
+[data-testid="stDataFrame"], [data-testid="stTable"] {
+    border: 1px solid #E1E8F3 !important; border-radius: 12px !important; overflow: hidden !important;
+}
+[data-testid="stCaptionContainer"] { color: #71809A !important; }
+[data-testid="stDivider"] { border-color: #E0E7F2 !important; }
+.stButton > button[kind="primary"], .stFormSubmitButton > button[kind="primary"] {
+    background: linear-gradient(110deg, #3158D9 0%, #4775E8 58%, #4C9AD9 100%) !important;
+    box-shadow: 0 5px 13px rgba(49,88,217,.18) !important;
+}
+.stButton > button[kind="primary"]:hover, .stFormSubmitButton > button[kind="primary"]:hover {
+    filter: brightness(1.05) !important; box-shadow: 0 7px 17px rgba(49,88,217,.24) !important;
+}
 </style>
 """,
     unsafe_allow_html=True,
