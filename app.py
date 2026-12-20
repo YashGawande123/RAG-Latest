@@ -65,7 +65,7 @@ LOGO_SVG = """<svg xmlns="http://www.w3.org/2000/svg" width="44" height="44" vie
   <circle cx="34" cy="11.5" r="2.6" fill="#34D399"/>
 </svg>"""
 
-EMBEDDING_MODEL = os.getenv("EMBEDDING_MODEL", "text-embedding-004")
+EMBEDDING_MODEL = os.getenv("EMBEDDING_MODEL", "sentence-transformers/all-MiniLM-L6-v2")
 MAX_FILE_MB = int(os.getenv("MAX_FILE_MB", "60"))
 MAX_FILES_UPLOAD = 30
 CHUNK_SIZE = 1200
@@ -253,54 +253,12 @@ def bm25_scores(query: str, chunks: list[Chunk], k1: float = 1.5, b: float = 0.7
     return scores
 
 
-# --------------------------- Gemini Embeddings & Fast PDF Extraction ---------------------------
-class GeminiEmbedder:
-    """Lightweight wrapper around Google GenAI embeddings (replaces local torch/SentenceTransformer)."""
+# --------------------------- Lazy Embeddings & Fast PDF Extraction ---------------------------
+@st.cache_resource(show_spinner=False)
+def load_embedder():
+    from sentence_transformers import SentenceTransformer
 
-    def __init__(self, api_key: str, model_name: str = EMBEDDING_MODEL):
-        self.client = get_genai_client(api_key)
-        self.model_name = model_name
-
-    def encode(
-        self,
-        texts: list[str],
-        batch_size: int = 64,
-        convert_to_numpy: bool = True,
-        normalize_embeddings: bool = True,
-        show_progress_bar: bool = False,
-    ) -> np.ndarray:
-        all_vecs: list[list[float]] = []
-        for i in range(0, len(texts), batch_size):
-            batch = texts[i : i + batch_size]
-            last_exc: Exception | None = None
-            for attempt in range(MAX_RETRIES):
-                try:
-                    resp = self.client.models.embed_content(
-                        model=self.model_name,
-                        contents=batch,
-                    )
-                    all_vecs.extend([list(emb.values) for emb in resp.embeddings])
-                    last_exc = None
-                    break
-                except Exception as exc:
-                    last_exc = exc
-                    if attempt < MAX_RETRIES - 1:
-                        time.sleep(1.0 * (2**attempt))
-            if last_exc is not None:
-                raise RuntimeError(f"Gemini embedding call failed: {last_exc}")
-        arr = np.asarray(all_vecs, dtype=np.float32)
-        if normalize_embeddings and arr.ndim == 2 and arr.shape[0] > 0:
-            norms = np.linalg.norm(arr, axis=1, keepdims=True)
-            norms = np.where(norms == 0, 1.0, norms)
-            arr = arr / norms
-        return arr
-
-
-def load_embedder() -> GeminiEmbedder:
-    api_key = str(st.session_state.get("validated_api_key") or "").strip()
-    if not api_key:
-        raise RuntimeError("API key is required to generate embeddings.")
-    return GeminiEmbedder(api_key=api_key, model_name=EMBEDDING_MODEL)
+    return SentenceTransformer(EMBEDDING_MODEL)
 
 
 @st.cache_resource
@@ -1099,14 +1057,17 @@ header[data-testid="stHeader"] {
     background: transparent !important;
     box-shadow: none !important;
     height: 3.25rem !important;
+    pointer-events: none !important;
     z-index: 999990 !important;
 }
-[data-testid="collapsedControl"], [data-testid="stExpandSidebarButton"], [data-testid="stSidebarCollapsedControl"], [data-testid="stSidebarCollapseButton"] {
+[data-testid="stSidebarCollapseButton"],
+[data-testid="stSidebarCollapsedControl"],
+[data-testid="collapsedControl"],
+button[kind="headerNoPadding"] {
     display: none !important;
     visibility: hidden !important;
     pointer-events: none !important;
 }
-
 .block-container {
     padding-top: 1.5rem !important;
     padding-bottom: 2.5rem !important;
@@ -1941,9 +1902,9 @@ elif section == "Documents":
                     if _render_cancel("s2_start"):
                         cancelled = True
                     if not cancelled:
-                        s2_bar.progress(15, text="15% — Initializing Gemini Embedder...")
-                        s2_status.caption(f"Connecting to {EMBEDDING_MODEL}")
-                        s2_bar.progress(55, text="55% — Verifying embedding client...")
+                        s2_bar.progress(15, text="15% — Initializing SentenceTransformer...")
+                        s2_status.caption(f"Loading {EMBEDDING_MODEL}")
+                        s2_bar.progress(55, text="55% — Loading weights into memory...")
                         embedder = load_embedder()
                         s2_bar.progress(100, text="100% — Embedding model ready")
                         s2_status.caption("Completed")
