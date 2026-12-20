@@ -8,6 +8,7 @@ import math
 import os
 import pickle
 import re
+import tempfile
 import time
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor, as_completed
@@ -72,7 +73,26 @@ CHUNK_SIZE = 1200
 CHUNK_OVERLAP = 200
 TOP_K = 6
 MIN_SIMILARITY = 0.20
-CACHE_DIR = Path(os.getenv("FINSIGHT_CACHE_DIR", str(Path(__file__).resolve().parent / ".finsight_cache")))
+
+
+def _resolve_cache_dir() -> Path:
+    env_dir = os.getenv("FINSIGHT_CACHE_DIR")
+    if env_dir:
+        return Path(env_dir)
+    preferred = Path(__file__).resolve().parent / ".finsight_cache"
+    try:
+        preferred.mkdir(parents=True, exist_ok=True)
+        probe = preferred / ".write_test"
+        probe.write_bytes(b"ok")
+        probe.unlink(missing_ok=True)
+        return preferred
+    except Exception:
+        fallback = Path(tempfile.gettempdir()) / "finsight_cache"
+        fallback.mkdir(parents=True, exist_ok=True)
+        return fallback
+
+
+CACHE_DIR = _resolve_cache_dir()
 MAX_RETRIES = 3
 
 
@@ -437,24 +457,15 @@ def clear_cache() -> None:
 
 
 # --------------------------- Secrets, Auth Gate & Gemini ---------------------------
-def _has_secrets_file() -> bool:
-    candidates = [
-        Path.home() / ".streamlit" / "secrets.toml",
-        Path.cwd() / ".streamlit" / "secrets.toml",
-    ]
-    return any(p.is_file() for p in candidates)
-
-
 def get_secret(name: str, default: str = "") -> str:
     env_val = os.getenv(name)
     if env_val:
         return str(env_val).strip()
-    if _has_secrets_file():
-        try:
-            if name in st.secrets:
-                return str(st.secrets[name]).strip()
-        except Exception:
-            pass
+    try:
+        if name in st.secrets:
+            return str(st.secrets[name]).strip()
+    except Exception:
+        pass
     return str(default).strip()
 
 
@@ -1056,25 +1067,16 @@ st.markdown(
 header[data-testid="stHeader"] {
     background: transparent !important;
     box-shadow: none !important;
-    height: 3.25rem !important;
+    height: 0 !important;
     pointer-events: none !important;
-    z-index: 999990 !important;
 }
 [data-testid="stSidebarCollapseButton"],
 [data-testid="stSidebarCollapsedControl"],
 [data-testid="collapsedControl"],
-button[kind="headerNoPadding"],
-section[data-testid="stSidebar"] [data-testid="stSidebarCollapseButton"],
-section[data-testid="stSidebar"] button[aria-label*="sidebar" i],
-section[data-testid="stSidebar"] button[aria-label*="collapse" i] {
+button[kind="headerNoPadding"] {
     display: none !important;
     visibility: hidden !important;
-    opacity: 0 !important;
     pointer-events: none !important;
-    width: 0 !important;
-    height: 0 !important;
-    position: absolute !important;
-    left: -9999px !important;
 }
 .block-container {
     padding-top: 1.5rem !important;
